@@ -1,0 +1,60 @@
+table Returns
+	lineageTag: d00c7b7d-00cf-452c-8725-0e8808b4f85c
+
+	column ReturnID
+		dataType: string
+		lineageTag: 4bad7032-38ae-4556-a021-2a3a971026c2
+		summarizeBy: none
+		sourceColumn: ReturnID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderLineID
+		dataType: string
+		isHidden
+		lineageTag: 32cfef05-fb3e-4b7d-81d0-828fa650504e
+		summarizeBy: none
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: c2b1f137-25f0-4efd-a590-6f4b9e94a4bd
+		summarizeBy: none
+		sourceColumn: ReturnDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ReturnReason
+		dataType: string
+		lineageTag: 7979f0be-96ff-48fb-ac62-ebe9104bca25
+		summarizeBy: none
+		sourceColumn: ReturnReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column RefundAmount
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 8970c750-c93f-4c44-8a01-be9dcf302126
+		summarizeBy: sum
+		sourceColumn: RefundAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Returns = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Returns.csv"), [Delimiter = ",", Columns = 5, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"ReturnID", type text}, {"OrderLineID", type text}, {"ReturnDate", type date}, {"ReturnReason", type text}, {"RefundAmount", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

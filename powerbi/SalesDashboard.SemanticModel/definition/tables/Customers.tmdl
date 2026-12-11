@@ -1,0 +1,98 @@
+table Customers
+	lineageTag: d1a826ea-f36b-40ba-8a3a-42c93865df22
+
+	column CustomerID
+		dataType: string
+		lineageTag: b23ce45d-6432-4ec8-b69d-25a3643f4b0e
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 91918d3f-5b52-436f-9a95-1b2673d42d59
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 289e87f7-a056-4f3f-a6f5-3794bde028bd
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: string
+		lineageTag: ccfb68dd-c318-43b7-8abe-00bf5bad831d
+		summarizeBy: none
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeGroup
+		dataType: string
+		lineageTag: 9d99aef7-9d5d-4d23-9bed-685351309207
+		summarizeBy: none
+		sourceColumn: AgeGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 307c8217-a22d-459f-a3ef-833c32a7e540
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 3cc51be9-9df4-492e-903c-36e86196acf7
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region
+		dataType: string
+		lineageTag: 15bb4ee3-e333-4754-bd0c-2e88b2158629
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column HomeStoreID
+		dataType: string
+		lineageTag: 77abbf11-4dfc-4d3b-97c1-a2024e8cf9de
+		summarizeBy: none
+		sourceColumn: HomeStoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SignupDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2970061d-74df-434b-9f40-1e076225dae6
+		summarizeBy: none
+		sourceColumn: SignupDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition Customers = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Customers.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"CustomerID", type text}, {"CustomerName", type text}, {"Segment", type text}, {"Gender", type text}, {"AgeGroup", type text}, {"City", type text}, {"State", type text}, {"Region", type text}, {"HomeStoreID", type text}, {"SignupDate", type date}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

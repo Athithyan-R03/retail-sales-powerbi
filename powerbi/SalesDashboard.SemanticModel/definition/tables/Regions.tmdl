@@ -1,0 +1,21 @@
+table Regions
+	lineageTag: 8f8bfac8-9961-4118-9921-5d331839ea6e
+
+	column Region
+		dataType: string
+		lineageTag: 6dec96fe-1ced-4652-8557-30aac30ee94a
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Regions = m
+		mode: import
+		source =
+				let
+				    Source = Table.Distinct(Table.SelectColumns(Stores, {"Region"}))
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

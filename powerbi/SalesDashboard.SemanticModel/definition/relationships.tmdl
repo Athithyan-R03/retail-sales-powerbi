@@ -1,0 +1,32 @@
+relationship 32738ed3-f547-482e-956c-a84438ab9695
+	fromColumn: Sales.OrderDate
+	toColumn: Date.Date
+
+relationship f43766c6-913d-4cd6-8e8d-ccee076bcc80
+	fromColumn: Sales.ProductID
+	toColumn: Products.ProductID
+
+relationship 79056877-d2e6-4f6d-b372-a45a970272b1
+	fromColumn: Sales.CustomerID
+	toColumn: Customers.CustomerID
+
+relationship 4c9abf94-2e8d-45e5-8f88-f21a2c3fde67
+	fromColumn: Sales.StoreID
+	toColumn: Stores.StoreID
+
+relationship 609b067d-1752-4cf2-801e-66612690beab
+	fromColumn: Returns.OrderLineID
+	toColumn: Sales.OrderLineID
+
+relationship e6db2e3b-791f-4efc-86b2-8f9ff404ac15
+	fromColumn: Stores.Region
+	toColumn: Regions.Region
+
+relationship 650adb8e-ebff-4f7c-8261-cfda32945fa3
+	fromColumn: Targets.Region
+	toColumn: Regions.Region
+
+relationship ffe5e1b6-bc9e-4898-98f1-e77a17a5c5cf
+	fromColumn: Targets.MonthStart
+	toColumn: Date.Date
+

@@ -1,0 +1,187 @@
+table Sales
+	lineageTag: a2960004-af89-45ad-a99e-9c73f34973ab
+
+	column OrderLineID
+		dataType: string
+		isHidden
+		lineageTag: 94a6dd36-5e33-4c7b-8e4a-549f6fa50323
+		summarizeBy: none
+		sourceColumn: OrderLineID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderID
+		dataType: string
+		lineageTag: e529abbd-c32e-4d09-8d83-a3da55f9a0b2
+		summarizeBy: none
+		sourceColumn: OrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 00637068-1409-41ad-bbf9-f2015fd9dc1e
+		summarizeBy: none
+		sourceColumn: OrderDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ShipDate
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 3a8c4396-e3a8-44af-9961-2de8b712c13f
+		summarizeBy: none
+		sourceColumn: ShipDate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column CustomerID
+		dataType: string
+		isHidden
+		lineageTag: 0e8c84bf-4f00-475d-be5e-19a3353d5091
+		summarizeBy: none
+		sourceColumn: CustomerID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: string
+		isHidden
+		lineageTag: 5ca5fa83-9632-469a-a9d5-1c98e106ed37
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column StoreID
+		dataType: string
+		isHidden
+		lineageTag: d5d33904-ea9f-4149-9b56-263e2d27da00
+		summarizeBy: none
+		sourceColumn: StoreID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Channel
+		dataType: string
+		lineageTag: 8a619c30-52ff-4beb-b484-ac65ccffc4a3
+		summarizeBy: none
+		sourceColumn: Channel
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentMethod
+		dataType: string
+		lineageTag: a00b67ee-e6dc-4f7f-8b56-ce6bcee46265
+		summarizeBy: none
+		sourceColumn: PaymentMethod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		lineageTag: c431ce5b-2496-4feb-95e1-1982f901f067
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: ba85fd57-f0a8-49f1-8403-c3096f65ede8
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiscountPct
+		dataType: double
+		lineageTag: db71cfd0-c54a-40fb-9e8c-b25ee242765c
+		summarizeBy: none
+		sourceColumn: DiscountPct
+
+		annotation SummarizationSetBy = Automatic
+
+	column GrossAmount
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: e94c380b-d448-496f-bd10-cb5fc277fef7
+		summarizeBy: sum
+		sourceColumn: GrossAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesAmount
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: 6198ccbe-3b28-4889-aad6-926b25b2b33e
+		summarizeBy: sum
+		sourceColumn: SalesAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column CostAmount
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: c6340b40-3710-4a58-a7a5-3c29cbcc98e7
+		summarizeBy: sum
+		sourceColumn: CostAmount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Profit
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: a363cd13-4d93-4ea4-b995-98e829d98de3
+		summarizeBy: sum
+		sourceColumn: Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band'
+		dataType: string
+		lineageTag: 90f33235-b93e-490f-9ba5-074f8f5ae9ed
+		summarizeBy: none
+		sourceColumn: Discount Band
+		sortByColumn: 'Discount Band Order'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Discount Band Order'
+		dataType: int64
+		isHidden
+		lineageTag: 0a6f56cc-36e4-4684-bf4c-61893c2a5a11
+		summarizeBy: none
+		sourceColumn: Discount Band Order
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Days to Ship'
+		dataType: int64
+		lineageTag: 6b4d8cf2-6a89-44c2-bfe2-cf1a7d585210
+		summarizeBy: average
+		sourceColumn: Days to Ship
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Sales = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Sales.csv"), [Delimiter = ",", Columns = 16, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"OrderLineID", type text}, {"OrderID", type text}, {"OrderDate", type date}, {"ShipDate", type date}, {"CustomerID", type text}, {"ProductID", type text}, {"StoreID", type text}, {"Channel", type text}, {"PaymentMethod", type text}, {"Quantity", Int64.Type}, {"UnitPrice", Currency.Type}, {"DiscountPct", type number}, {"GrossAmount", Currency.Type}, {"SalesAmount", Currency.Type}, {"CostAmount", Currency.Type}, {"Profit", Currency.Type}}, "en-US"),
+				    Band = Table.AddColumn(Typed, "Discount Band", each if [DiscountPct] = 0 then "0%" else if [DiscountPct] <= 0.1 then "1-10%" else if [DiscountPct] <= 0.2 then "11-20%" else "Over 20%", type text),
+				    BandOrder = Table.AddColumn(Band, "Discount Band Order", each if [DiscountPct] = 0 then 1 else if [DiscountPct] <= 0.1 then 2 else if [DiscountPct] <= 0.2 then 3 else 4, Int64.Type),
+				    Ship = Table.AddColumn(BandOrder, "Days to Ship", each Duration.Days([ShipDate] - [OrderDate]), Int64.Type)
+				in
+				    Ship
+
+	annotation PBI_ResultType = Table
+

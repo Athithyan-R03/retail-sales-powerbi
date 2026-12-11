@@ -1,0 +1,87 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "overview_13",
+  "position": {
+    "x": 840,
+    "y": 186,
+    "z": 12000,
+    "width": 424,
+    "height": 256,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Key findings",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "12pt"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Sales grew 9.7% in 2025; Nov–Dec bring 23% of yearly revenue."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Online share rose from 35% to 48% of sales."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Furniture is #2 by sales but earns only a 1.4% margin."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• Lines discounted over 20% lose money 42% of the time."
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "• South reached ~87% of its 2025 target; West ~118%."
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

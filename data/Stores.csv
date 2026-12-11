@@ -1,0 +1,15 @@
+StoreID,StoreName,City,State,Region,OpenDate,StoreType
+S01,Seattle Downtown,Seattle,Washington,West,2018-03-01,Flagship
+S02,San Francisco Bay,San Francisco,California,West,2017-06-15,Flagship
+S03,Los Angeles Grove,Los Angeles,California,West,2019-09-01,Standard
+S04,Denver Central,Denver,Colorado,West,2021-04-10,Standard
+S05,Chicago Loop,Chicago,Illinois,Central,2016-11-20,Flagship
+S06,Dallas North,Dallas,Texas,Central,2020-02-01,Standard
+S07,Minneapolis Mall,Minneapolis,Minnesota,Central,2022-08-15,Outlet
+S08,New York Fifth Ave,New York,New York,East,2015-05-01,Flagship
+S09,Boston Back Bay,Boston,Massachusetts,East,2019-01-12,Standard
+S10,Philadelphia Center,Philadelphia,Pennsylvania,East,2021-10-01,Outlet
+S11,Atlanta Midtown,Atlanta,Georgia,South,2018-07-07,Standard
+S12,Miami Beach,Miami,Florida,South,2020-12-01,Standard
+S13,Houston Galleria,Houston,Texas,South,2023-03-15,Outlet
+ONL,Online Store,Online,Online,Online,2015-01-01,Online

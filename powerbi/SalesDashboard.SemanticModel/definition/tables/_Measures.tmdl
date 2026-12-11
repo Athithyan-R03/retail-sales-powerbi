@@ -1,0 +1,248 @@
+table _Measures
+	lineageTag: 3f4a67d1-263f-4fc7-adf2-bb6feff68b1d
+
+	measure 'Total Sales' = SUM ( Sales[SalesAmount] )
+		formatString: \$#,0
+		displayFolder: Core
+		lineageTag: 3abb2611-b598-4ff3-8fbc-e11e5257a6cc
+
+	measure 'Total Cost' = SUM ( Sales[CostAmount] )
+		formatString: \$#,0
+		displayFolder: Core
+		lineageTag: 06451272-3c2c-4b95-aa4f-e60dd748b15c
+
+	measure 'Total Profit' = SUM ( Sales[Profit] )
+		formatString: \$#,0
+		displayFolder: Core
+		lineageTag: 61b66735-98be-4c6a-bfad-7b1d3cf0fadc
+
+	measure 'Profit Margin %' = DIVIDE ( [Total Profit], [Total Sales] )
+		formatString: 0.0%
+		displayFolder: Core
+		lineageTag: 4b6232e5-c6c0-4e23-a551-206b6675f8f5
+
+	measure Orders = DISTINCTCOUNT ( Sales[OrderID] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 2fbc29b9-5545-4ee9-863e-0bc02e2b8607
+
+	measure 'Units Sold' = SUM ( Sales[Quantity] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 15500ec6-a207-48dd-aac7-97e5e67ea9ff
+
+	measure 'Avg Order Value' = DIVIDE ( [Total Sales], [Orders] )
+		formatString: \$#,0.00
+		displayFolder: Core
+		lineageTag: 1bdd111b-c0b6-47c1-a974-9c03b25aadbd
+
+	measure 'Active Customers' = DISTINCTCOUNT ( Sales[CustomerID] )
+		formatString: #,0
+		displayFolder: Core
+		lineageTag: 96dc042d-751b-4576-a686-af3bb3310bee
+
+	measure 'Discount Amount' = SUM ( Sales[GrossAmount] ) - SUM ( Sales[SalesAmount] )
+		formatString: \$#,0
+		displayFolder: Discounts
+		lineageTag: c27b602d-0957-4ade-9a30-722c803df3b2
+
+	measure 'Effective Discount %' = DIVIDE ( [Discount Amount], SUM ( Sales[GrossAmount] ) )
+		formatString: 0.0%
+		displayFolder: Discounts
+		lineageTag: 0862ef92-563d-462e-88ce-0058c97e0ba8
+
+	measure 'Loss-Making Lines %' =
+			DIVIDE (
+			    COUNTROWS ( FILTER ( Sales, Sales[Profit] < 0 ) ),
+			    COUNTROWS ( Sales )
+			)
+		formatString: 0.0%
+		displayFolder: Discounts
+		lineageTag: 4b1ada4d-39e8-4849-bc67-bcb3493388b5
+
+	measure 'Sales LY' = CALCULATE ( [Total Sales], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 46de003f-4fbd-4430-bcc2-74815aa47b86
+
+	measure 'Sales YoY %' =
+			IF (
+			    HASONEVALUE ( 'Date'[Year] ),
+			    DIVIDE ( [Total Sales] - [Sales LY], [Sales LY] )
+			)
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: b3796ff2-d568-48ac-8db3-1e480c16c714
+
+	measure 'Profit LY' = CALCULATE ( [Total Profit], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 8de72363-ab20-42ae-a361-fe690022ef57
+
+	measure 'Profit YoY %' =
+			IF (
+			    HASONEVALUE ( 'Date'[Year] ),
+			    DIVIDE ( [Total Profit] - [Profit LY], [Profit LY] )
+			)
+		formatString: 0.0%
+		displayFolder: Time
+		lineageTag: 71cd33d3-b48a-44b0-9bd4-933dbb82eb69
+
+	measure 'Sales YTD' = TOTALYTD ( [Total Sales], 'Date'[Date] )
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 9deaa4f2-f415-43ca-bc73-704e04bbfbbc
+
+	measure 'Sales Rolling 3M' =
+			CALCULATE (
+			    [Total Sales],
+			    DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH )
+			)
+		formatString: \$#,0
+		displayFolder: Time
+		lineageTag: 740cd520-dc40-4474-9958-ffc7c123a04a
+
+	measure 'Target Sales' = SUM ( Targets[TargetSales] )
+		formatString: \$#,0
+		displayFolder: Targets
+		lineageTag: d0bf3038-1135-4349-9888-6f054e5b0f47
+
+	measure 'Variance to Target' = [Total Sales] - [Target Sales]
+		formatString: \$#,0
+		displayFolder: Targets
+		lineageTag: 1bb05d0e-8826-4ccb-96b2-3a60c5a8fff9
+
+	measure 'Target Attainment %' = DIVIDE ( [Total Sales], [Target Sales] )
+		formatString: 0.0%
+		displayFolder: Targets
+		lineageTag: 34f712e7-91fb-4c6f-a681-9aec4566a711
+
+	measure 'Target Status' =
+			VAR a = [Target Attainment %]
+			RETURN
+			    SWITCH (
+			        TRUE (),
+			        ISBLANK ( a ), BLANK (),
+			        a >= 1, "✔ On target",
+			        a >= 0.9, "! Near target",
+			        "✖ Below target"
+			    )
+		displayFolder: Targets
+		lineageTag: 666d34a5-189d-422c-960e-75e8fadccc11
+
+	measure 'Online Sales' = CALCULATE ( [Total Sales], Sales[Channel] = "Online" )
+		formatString: \$#,0
+		displayFolder: Channel
+		lineageTag: 9568e3dd-4dae-424c-9f34-477bdf3b5843
+
+	measure 'Online Share %' = DIVIDE ( [Online Sales], CALCULATE ( [Total Sales], REMOVEFILTERS ( Sales[Channel] ) ) )
+		formatString: 0.0%
+		displayFolder: Channel
+		lineageTag: 1e78aa94-8867-4213-a225-0b4fc2266ba5
+
+	measure 'New Customers' =
+			VAR PeriodStart = MIN ( 'Date'[Date] )
+			VAR PeriodEnd = MAX ( 'Date'[Date] )
+			RETURN
+			    COUNTROWS (
+			        FILTER (
+			            VALUES ( Sales[CustomerID] ),
+			            VAR FirstPurchase =
+			                CALCULATE ( MIN ( Sales[OrderDate] ), REMOVEFILTERS ( 'Date' ) )
+			            RETURN FirstPurchase >= PeriodStart && FirstPurchase <= PeriodEnd
+			        )
+			    )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 53e51dc9-809e-4e6a-b574-8b8bc82d8b82
+
+	measure 'Repeat Customers' =
+			COUNTROWS (
+			    FILTER ( VALUES ( Sales[CustomerID] ), CALCULATE ( DISTINCTCOUNT ( Sales[OrderID] ) ) > 1 )
+			)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 1eee70c2-f73d-4536-a4ed-c0e1da609616
+
+	measure 'Repeat Customer %' = DIVIDE ( [Repeat Customers], [Active Customers] )
+		formatString: 0.0%
+		displayFolder: Customers
+		lineageTag: b9702bf8-bdba-43f9-be8e-d93859d58a02
+
+	measure 'Sales per Customer' = DIVIDE ( [Total Sales], [Active Customers] )
+		formatString: \$#,0
+		displayFolder: Customers
+		lineageTag: a7ff5650-73d8-4d8b-8476-43f08e79ef18
+
+	measure 'Customer Sales Rank' =
+			IF (
+			    ISINSCOPE ( Customers[CustomerID] ),
+			    RANKX ( ALLSELECTED ( Customers[CustomerID] ), [Total Sales], , DESC )
+			)
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: 0d816fab-336a-4942-945b-e42b7078c501
+
+	measure 'Top 20 Customer Sales' = IF ( [Customer Sales Rank] <= 20, [Total Sales] )
+		formatString: \$#,0
+		displayFolder: Customers
+		lineageTag: c369c339-b853-4810-bc00-506833e836ee
+
+	measure 'Top 20 Customer Orders' = IF ( [Customer Sales Rank] <= 20, [Orders] )
+		formatString: #,0
+		displayFolder: Customers
+		lineageTag: ee5ea849-989a-4549-ba6a-d21dd15c2d9e
+
+	measure 'Returned Lines' = COUNTROWS ( Returns )
+		formatString: #,0
+		displayFolder: Returns
+		lineageTag: 18149daa-8dfa-4c2c-80cf-cb5946605e4e
+
+	measure 'Return Rate %' = DIVIDE ( [Returned Lines], COUNTROWS ( Sales ) )
+		formatString: 0.0%
+		displayFolder: Returns
+		lineageTag: 81cb6c3a-24be-461b-b6b1-781ec36c00e4
+
+	measure 'Refund Amount' = SUM ( Returns[RefundAmount] )
+		formatString: \$#,0
+		displayFolder: Returns
+		lineageTag: 14d64929-3c50-4376-a1b5-786fb39d3d9f
+
+	measure 'Net Sales After Returns' = [Total Sales] - [Refund Amount]
+		formatString: \$#,0
+		displayFolder: Returns
+		lineageTag: 0402e82f-ebdd-4d11-8afb-e4f2690b7265
+
+	measure 'Product Sales Rank' =
+			IF (
+			    ISINSCOPE ( Products[ProductName] ),
+			    RANKX ( ALLSELECTED ( Products[ProductName] ), [Total Sales], , DESC, DENSE )
+			)
+		formatString: #,0
+		displayFolder: Products
+		lineageTag: 130268b9-b504-44e7-844a-0ab6eda049ee
+
+	measure 'Top 10 Product Sales' = IF ( [Product Sales Rank] <= 10, [Total Sales] )
+		formatString: \$#,0
+		displayFolder: Products
+		lineageTag: 6f465781-f199-42a3-a611-71170f7f28c5
+
+	column Column
+		dataType: string
+		isHidden
+		lineageTag: d6ca4a53-57fa-4626-9ca7-76bff9d021df
+		summarizeBy: none
+		sourceColumn: Column
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Column = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

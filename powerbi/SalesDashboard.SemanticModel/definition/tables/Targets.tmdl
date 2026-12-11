@@ -1,0 +1,45 @@
+table Targets
+	lineageTag: 54eadd76-8456-4c4a-850e-fc1c2b630458
+
+	column MonthStart
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		lineageTag: 4e11bf3e-81e2-487b-84ad-7fc2da42504c
+		summarizeBy: none
+		sourceColumn: MonthStart
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: string
+		isHidden
+		lineageTag: 54426d2a-ed83-48c8-b002-93e38dc3dc75
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column TargetSales
+		dataType: decimal
+		formatString: \$#,0.00
+		lineageTag: f4e3c2db-6ed6-4219-bde8-7d5ec9c6ae09
+		summarizeBy: sum
+		sourceColumn: TargetSales
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Targets = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "Targets.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"MonthStart", type date}, {"Region", type text}, {"TargetSales", Currency.Type}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

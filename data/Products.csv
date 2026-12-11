@@ -1,0 +1,89 @@
+ProductID,ProductName,Category,SubCategory,Brand,Tier,ListPrice,UnitCost
+P0001,Pro 14 Standard,Electronics,Laptops,Brightwave,Standard,776.98,634.79
+P0002,Pro 14 Premium,Electronics,Laptops,Nordline,Premium,555.09,445.88
+P0003,Air 13 Standard,Electronics,Laptops,Nordline,Standard,817.6,582.9
+P0004,Air 13 Premium,Electronics,Laptops,Nordline,Premium,1157.82,945.0
+P0005,Gaming 16 Standard,Electronics,Laptops,Nordline,Standard,318.32,241.72
+P0006,Gaming 16 Premium,Electronics,Laptops,Vantage,Premium,1106.81,812.48
+P0007,Business 15 Standard,Electronics,Laptops,Orbis,Standard,673.99,534.84
+P0008,Business 15 Premium,Electronics,Laptops,Apex,Premium,613.16,438.83
+P0009,Pixel X Standard,Electronics,Phones,Apex,Standard,840.97,655.26
+P0010,Pixel X Premium,Electronics,Phones,Nordline,Premium,503.51,366.75
+P0011,Nova 5G Standard,Electronics,Phones,Brightwave,Standard,181.09,146.39
+P0012,Nova 5G Premium,Electronics,Phones,Vantage,Premium,1180.9,853.96
+P0013,Edge Plus Standard,Electronics,Phones,Kestrel,Standard,580.77,467.53
+P0014,Edge Plus Premium,Electronics,Phones,Vantage,Premium,265.43,208.31
+P0015,Lite S Standard,Electronics,Phones,Orbis,Standard,754.19,540.45
+P0016,Lite S Premium,Electronics,Phones,Vantage,Premium,463.35,376.08
+P0017,Studio Headphones Standard,Electronics,Audio,Nordline,Standard,328.41,257.89
+P0018,Studio Headphones Premium,Electronics,Audio,Kestrel,Premium,1619.67,1159.72
+P0019,Buds Pro Standard,Electronics,Audio,Brightwave,Standard,382.99,284.84
+P0020,Buds Pro Premium,Electronics,Audio,Vantage,Premium,411.67,320.02
+P0021,Soundbar 300 Standard,Electronics,Audio,Vantage,Standard,371.01,262.53
+P0022,Soundbar 300 Premium,Electronics,Audio,Orbis,Premium,252.53,187.83
+P0023,Party Speaker Standard,Electronics,Audio,Kestrel,Standard,874.75,700.14
+P0024,Party Speaker Premium,Electronics,Audio,Vantage,Premium,598.79,424.51
+P0025,Tab 11 Standard,Electronics,Tablets,Nordline,Standard,687.08,506.96
+P0026,Tab 11 Premium,Electronics,Tablets,Brightwave,Premium,527.46,430.49
+P0027,Tab Mini Standard,Electronics,Tablets,Orbis,Standard,517.27,420.05
+P0028,Tab Mini Premium,Electronics,Tablets,Vantage,Premium,1656.39,1295.69
+P0029,Tab Pro 12 Standard,Electronics,Tablets,Vantage,Standard,624.16,445.55
+P0030,Tab Pro 12 Premium,Electronics,Tablets,Apex,Premium,928.24,731.65
+P0031,Ergo Chair Standard,Furniture,Chairs,Vantage,Standard,693.24,614.28
+P0032,Ergo Chair Premium,Furniture,Chairs,Kestrel,Premium,891.04,757.58
+P0033,Lounge Chair Standard,Furniture,Chairs,Apex,Standard,367.7,308.97
+P0034,Lounge Chair Premium,Furniture,Chairs,Nordline,Premium,788.96,734.45
+P0035,Dining Chair Set Standard,Furniture,Chairs,Apex,Standard,791.94,732.32
+P0036,Dining Chair Set Premium,Furniture,Chairs,Nordline,Premium,1173.23,1053.31
+P0037,Gaming Chair Standard,Furniture,Chairs,Kestrel,Standard,387.05,340.76
+P0038,Gaming Chair Premium,Furniture,Chairs,Nordline,Premium,815.6,687.46
+P0039,Oak Desk Standard,Furniture,Tables,Orbis,Standard,638.24,592.63
+P0040,Oak Desk Premium,Furniture,Tables,Brightwave,Premium,1117.19,964.29
+P0041,Standing Desk Standard,Furniture,Tables,Kestrel,Standard,154.82,138.8
+P0042,Standing Desk Premium,Furniture,Tables,Vantage,Premium,100.41,87.13
+P0043,Coffee Table Standard,Furniture,Tables,Apex,Standard,283.88,252.64
+P0044,Coffee Table Premium,Furniture,Tables,Vantage,Premium,786.45,730.89
+P0045,Dining Table Standard,Furniture,Tables,Orbis,Standard,313.68,274.82
+P0046,Dining Table Premium,Furniture,Tables,Apex,Premium,366.52,330.82
+P0047,Bookcase 5-Shelf Standard,Furniture,Storage,Orbis,Standard,518.47,446.99
+P0048,Bookcase 5-Shelf Premium,Furniture,Storage,Kestrel,Premium,1345.15,1183.87
+P0049,File Cabinet Standard,Furniture,Storage,Brightwave,Standard,76.56,64.85
+P0050,File Cabinet Premium,Furniture,Storage,Orbis,Premium,421.66,386.2
+P0051,Wardrobe Standard,Furniture,Storage,Kestrel,Standard,864.91,805.61
+P0052,Wardrobe Premium,Furniture,Storage,Orbis,Premium,1205.79,1015.52
+P0053,Copy Paper 5-Ream Standard,Office Supplies,Paper,Kestrel,Standard,30.8,20.97
+P0054,Copy Paper 5-Ream Premium,Office Supplies,Paper,Orbis,Premium,59.42,40.12
+P0055,Notebook 3-Pack Standard,Office Supplies,Paper,Apex,Standard,34.54,21.99
+P0056,Notebook 3-Pack Premium,Office Supplies,Paper,Vantage,Premium,58.42,34.28
+P0057,Sticky Notes 12-Pack Standard,Office Supplies,Paper,Vantage,Standard,11.04,7.21
+P0058,Sticky Notes 12-Pack Premium,Office Supplies,Paper,Orbis,Premium,42.79,27.14
+P0059,Ring Binder Standard,Office Supplies,Binders,Nordline,Standard,19.8,13.12
+P0060,Ring Binder Premium,Office Supplies,Binders,Apex,Premium,25.33,15.5
+P0061,Presentation Binder Standard,Office Supplies,Binders,Vantage,Standard,24.6,17.19
+P0062,Presentation Binder Premium,Office Supplies,Binders,Nordline,Premium,41.74,27.78
+P0063,Gel Pens 10-Pack Standard,Office Supplies,Writing,Apex,Standard,34.09,23.5
+P0064,Gel Pens 10-Pack Premium,Office Supplies,Writing,Orbis,Premium,21.99,13.79
+P0065,Marker Set Standard,Office Supplies,Writing,Orbis,Standard,8.63,4.83
+P0066,Marker Set Premium,Office Supplies,Writing,Kestrel,Premium,38.67,25.66
+P0067,Fountain Pen Standard,Office Supplies,Writing,Nordline,Standard,32.26,21.66
+P0068,Fountain Pen Premium,Office Supplies,Writing,Kestrel,Premium,43.3,28.01
+P0069,USB-C Cable 2m Standard,Accessories,Cables,Vantage,Standard,59.97,29.42
+P0070,USB-C Cable 2m Premium,Accessories,Cables,Nordline,Premium,127.87,64.33
+P0071,HDMI Cable Standard,Accessories,Cables,Nordline,Standard,53.08,29.15
+P0072,HDMI Cable Premium,Accessories,Cables,Kestrel,Premium,58.57,33.47
+P0073,Charging Hub Standard,Accessories,Cables,Kestrel,Standard,25.0,14.31
+P0074,Charging Hub Premium,Accessories,Cables,Kestrel,Premium,58.77,27.12
+P0075,Laptop Sleeve Standard,Accessories,Cases,Nordline,Standard,96.46,45.49
+P0076,Laptop Sleeve Premium,Accessories,Cases,Nordline,Premium,24.66,11.1
+P0077,Phone Case Standard,Accessories,Cases,Apex,Standard,113.68,52.41
+P0078,Phone Case Premium,Accessories,Cases,Apex,Premium,44.47,23.44
+P0079,Tablet Folio Standard,Accessories,Cases,Apex,Standard,102.52,47.63
+P0080,Tablet Folio Premium,Accessories,Cases,Brightwave,Premium,80.88,36.57
+P0081,Wireless Mouse Standard,Accessories,Peripherals,Brightwave,Standard,109.14,52.63
+P0082,Wireless Mouse Premium,Accessories,Peripherals,Orbis,Premium,88.42,40.36
+P0083,Mechanical Keyboard Standard,Accessories,Peripherals,Apex,Standard,80.82,42.59
+P0084,Mechanical Keyboard Premium,Accessories,Peripherals,Orbis,Premium,66.8,30.37
+P0085,Webcam HD Standard,Accessories,Peripherals,Brightwave,Standard,88.72,52.42
+P0086,Webcam HD Premium,Accessories,Peripherals,Orbis,Premium,25.79,13.21
+P0087,Monitor Stand Standard,Accessories,Peripherals,Nordline,Standard,108.37,56.39
+P0088,Monitor Stand Premium,Accessories,Peripherals,Apex,Premium,180.49,106.13
