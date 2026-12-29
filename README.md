@@ -1,12 +1,28 @@
 # Retail Sales Analytics: Power BI Dashboard
 
 A complete data analytics project: a two-year retail sales dataset (2024–2025, 66k order lines),
-a star-schema data model, about 35 DAX measures, and a 5-page Power BI report that answers real business questions.
+a star-schema data model, 36 DAX measures, and a 5-page Power BI report that answers real business questions.
 
 > **About the data:** it is synthetic. `generate_data.py` simulates 14 stores (13 physical plus
 > online), 88 products, 4,000 customers, returns and monthly targets, with realistic patterns
 > built in. It is safe to publish in a portfolio. Re-running the script produces the same data
 > (fixed random seed).
+
+## Highlights
+
+- Built a **5-page interactive Power BI report** (62 visuals) covering sales trends, product profitability,
+  discounts, regional targets, customers and returns.
+- Designed a **star-schema data model** over 66,000+ order lines and wrote **36 DAX measures**, including
+  year-over-year growth and profit margin.
+- Wrote **Python scripts** to generate the synthetic dataset and to build the Power BI project from code.
+
+**What the data shows:**
+
+- Sales grew **9.7%** in 2025, reaching 35.4 M over two years.
+- Furniture is the #2 category by revenue but has only a **1.4%** profit margin.
+- **42%** of lines discounted more than 20% lose money, compared with 4% of lines with smaller discounts.
+
+**Tools:** Power BI · DAX · Power Query · Python
 
 ## Project files
 
