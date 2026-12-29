@@ -8,6 +8,11 @@ a star-schema data model, 36 DAX measures, and a 5-page Power BI report that ans
 > built in. It is safe to publish in a portfolio. Re-running the script produces the same data
 > (fixed random seed).
 
+![Web version of the retail sales dashboard](docs/web-dashboard.png)
+
+*Web version of the dashboard, with filters for year, region and category. To try it, download the repo and open
+`website/index.html` in a browser.*
+
 ## Highlights
 
 - Built a **5-page interactive Power BI report** (62 visuals) covering sales trends, product profitability,
@@ -33,6 +38,8 @@ a star-schema data model, 36 DAX measures, and a 5-page Power BI report that ans
 | `data/Products.csv` · `Customers.csv` · `Stores.csv` | Dimension tables |
 | `data/Returns.csv` | Returned order lines with reason and refund amount |
 | `data/Targets.csv` | Monthly sales target per region |
+| `website/` | Interactive web version of the dashboard (HTML and JavaScript) |
+| `build_web.py` | Summarises the CSVs into `website/data.js` for the web version |
 | `powerbi/DAX.md` | Every calculated table, column and measure, ready to paste |
 | `powerbi/SalesTheme.json` | Colour theme (colour-blind-safe palette) |
 
